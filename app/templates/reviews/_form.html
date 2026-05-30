@@ -1,0 +1,52 @@
+{% macro render_review_form(course, rating_choices) %}
+    {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('courses.create_review', course_id=course.id) }}" class="card shadow-sm border-0 mt-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Оставить отзыв</h5>
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Оценка</label>
+                    <select class="form-select" name="rating" id="rating">
+                        {% for value, title in rating_choices %}
+                            <option value="{{ value }}" {% if value == 5 %}selected{% endif %}>{{ title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="text" class="form-label">Текст отзыва</label>
+                    <textarea class="form-control" name="text" id="text" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark">Сохранить отзыв</button>
+            </div>
+        </form>
+    {% else %}
+        <div class="alert alert-info mt-3">
+            Чтобы оставить отзыв, необходимо войти в систему.
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro render_user_review(review) %}
+    <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Ваш отзыв</h5>
+            <div class="mb-2">
+                <span class="badge bg-dark">Оценка: {{ review.rating }}/5</span>
+                <span class="text-muted ms-2">{{ review.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</span>
+            </div>
+            <p class="mb-0">{{ review.text }}</p>
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro render_review_card(review) %}
+    <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <strong>{{ review.user.full_name }}</strong>
+                <span class="badge bg-warning text-dark">{{ review.rating }}/5</span>
+                <span class="text-muted small">{{ review.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</span>
+            </div>
+            <p class="mb-0">{{ review.text }}</p>
+        </div>
+    </div>
+{% endmacro %}

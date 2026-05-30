@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 640px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h2 class="mb-4 text-center">Регистрация</h2>
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="last_name">Фамилия</label>
+                        <input class="form-control" type="text" name="last_name" id="last_name" value="{{ form.get('last_name', '') }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="first_name">Имя</label>
+                        <input class="form-control" type="text" name="first_name" id="first_name" value="{{ form.get('first_name', '') }}" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="middle_name">Отчество</label>
+                    <input class="form-control" type="text" name="middle_name" id="middle_name" value="{{ form.get('middle_name', '') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="login">Логин</label>
+                    <input class="form-control" type="text" name="login" id="login" value="{{ form.get('login', '') }}" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="password">Пароль</label>
+                        <input class="form-control" type="password" name="password" id="password" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="password_repeat">Повторите пароль</label>
+                        <input class="form-control" type="password" name="password_repeat" id="password_repeat" required>
+                    </div>
+                </div>
+                <button class="btn btn-dark w-100" type="submit">Зарегистрироваться</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('auth.login') }}">Уже есть аккаунт? Войти</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

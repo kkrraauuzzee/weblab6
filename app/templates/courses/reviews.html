@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'pagination.html' import render_pagination %}
+{% from 'reviews/_form.html' import render_review_form, render_user_review, render_review_card with context %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex flex-wrap align-items-center mb-4">
+        <div>
+            <h2 class="text-uppercase font-weight-bold mb-1">Отзывы о курсе</h2>
+            <p class="text-muted mb-0">{{ course.name }}</p>
+        </div>
+        <a href="{{ url_for('courses.show', course_id=course.id) }}" class="btn btn-outline-dark ms-auto">Назад к курсу</a>
+    </div>
+
+    <form class="card card-body border-0 shadow-sm mb-4" method="get">
+        <div class="row align-items-end">
+            <div class="col-md-8">
+                <label for="sort" class="form-label">Порядок сортировки</label>
+                <select class="form-select" name="sort" id="sort">
+                    <option value="new" {% if sort == 'new' %}selected{% endif %}>по новизне</option>
+                    <option value="positive" {% if sort == 'positive' %}selected{% endif %}>сначала положительные</option>
+                    <option value="negative" {% if sort == 'negative' %}selected{% endif %}>сначала отрицательные</option>
+                </select>
+            </div>
+            <div class="col-md-4 mt-3 mt-md-0">
+                <button type="submit" class="btn btn-dark w-100">Применить</button>
+            </div>
+        </div>
+    </form>
+
+    {% for review in reviews %}
+        {{ render_review_card(review) }}
+    {% else %}
+        <div class="alert alert-light border">Отзывов пока нет.</div>
+    {% endfor %}
+
+    <div class="my-4">
+        {{ render_pagination(pagination, request.endpoint, {'course_id': course.id, 'sort': sort}) }}
+    </div>
+
+    {% if user_review %}
+        {{ render_user_review(user_review) }}
+    {% else %}
+        {{ render_review_form(course, rating_choices) }}
+    {% endif %}
+</div>
+{% endblock %}

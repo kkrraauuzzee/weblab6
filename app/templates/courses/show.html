@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% from 'reviews/_form.html' import render_review_form, render_user_review, render_review_card with context %}
+
+{% block content %}
+<div class="title-area position-relative" style="background-image: url({{ course.bg_image.url if course.bg_image else url_for('static', filename='images/polytech_logo.png') }});">
+    <div class="h-100 w-100 py-5 d-flex text-center position-absolute" style="background-color: rgba(0, 0, 0, 0.65);">
+        <div class="m-auto">
+            <h1 class="title mb-3 font-weight-bold">{{ course.name }}</h1>
+            <p class="mb-3 mx-auto">
+                {{ course.category.name }} | <span>★</span> <span>{{ "%.2f" | format(course.rating) }}</span>
+                <span class="text-white-50">({{ course.rating_num }} отзывов)</span>
+            </p>
+            <div class="container">
+                <p class="description w-75 mb-5 mx-auto">
+                    {{ course.short_desc }}
+                </p>
+            </div>
+            {% if current_user.is_authenticated %}
+                <a href="#reviews" class="btn btn-outline-light btn-lg">Оставить отзыв</a>
+            {% else %}
+                <a href="{{ url_for('auth.login', next=request.path) }}" class="btn btn-outline-light btn-lg">Войти, чтобы оставить отзыв</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <section class="about mb-5">
+        <h2 class="mb-3 text-center text-uppercase font-weight-bold">О курсе</h2>
+        <p>{{ course.full_desc }}</p>
+    </section>
+
+    <section class="program mb-5">
+        <h2 class="mb-3 text-center text-uppercase font-weight-bold">Программа курса</h2>
+        {% for theme in course.themes | default([]) %}
+            <div class="card mb-3">
+                <div class="card-header d-flex align-items-center">
+                    <h5 class="mb-0">Тема {{ loop.index }}. {{ theme.name }}</h5>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-light border text-center">Программа курса пока не добавлена.</div>
+        {% endfor %}
+    </section>
+
+    <section class="reviews mb-5" id="reviews">
+        <div class="d-flex flex-wrap align-items-center mb-3">
+            <h2 class="mb-0 text-uppercase font-weight-bold">Последние отзывы</h2>
+            <a class="btn btn-outline-dark ms-auto" href="{{ url_for('courses.reviews', course_id=course.id) }}">Все отзывы</a>
+        </div>
+
+        {% for review in latest_reviews %}
+            {{ render_review_card(review) }}
+        {% else %}
+            <div class="alert alert-light border">У этого курса пока нет отзывов.</div>
+        {% endfor %}
+
+        {% if user_review %}
+            {{ render_user_review(user_review) }}
+        {% else %}
+            {{ render_review_form(course, rating_choices) }}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
